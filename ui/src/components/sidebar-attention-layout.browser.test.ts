@@ -188,6 +188,9 @@ describe.runIf("__vitest_browser__" in globalThis)("Inbox panel layout", () => {
     expect(dismiss.getBoundingClientRect().width).toBeGreaterThanOrEqual(40);
     expect(dismiss.getBoundingClientRect().height).toBeGreaterThanOrEqual(40);
     expect(dismissShown.getBoundingClientRect().height).toBeGreaterThanOrEqual(40);
+    const populatedHeaderHeight = header.getBoundingClientRect().height;
+    dismissShown.remove();
+    expect(header.getBoundingClientRect().height).toBe(populatedHeaderHeight);
     expect(close.getBoundingClientRect().width).toBe(36);
     expect(close.getBoundingClientRect().height).toBe(36);
     expect(getComputedStyle(close).borderTopWidth).toBe("1px");
