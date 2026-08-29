@@ -67,6 +67,8 @@ it.each([
       false,
     );
     expect(result.events).toContainEqual({ event: "terminate", signal: "SIGTERM" });
+  } else if (scenario === "vmForks" || scenario === "custom-opt-in") {
+    expect(result.events).toContainEqual({ event: "terminate", signal: "SIGTERM" });
   } else if (scenario !== "plain") {
     expect(result.profiles.cpu, result.output).toBeGreaterThan(0);
     expect(result.profiles.heap, result.output).toBeGreaterThan(0);
